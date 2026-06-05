@@ -1,0 +1,29 @@
+# ============================================================
+# Innovation Incrementality — Hierarchical Bayesian Panel Model
+# Python >= 3.11 required (pymc v5.26+ drops Python 3.10)
+# ============================================================
+
+# ── Core Bayesian Stack ──────────────────────────────────────
+pymc==5.26.1                  # Hierarchical model, ADVI init, NUTS sampler
+arviz==0.22.0                 # Trace diagnostics (R-hat, ESS), NetCDF I/O
+pytensor>=2.26.0              # PyMC tensor backend (auto-installed with pymc)
+xarray                        # Posterior slice/save in save_per_sku_traces
+
+# ── Fast Sampler (optional, used when available) ─────────────
+numpyro==0.19.0               # nuts_sampler='numpyro' backend in fit_joint_model
+jax>=0.4.30                   # JAX backend for numpyro
+jaxlib>=0.4.30                # JAX compiled library
+
+# ── Data Processing ──────────────────────────────────────────
+pandas==2.2.3                 # DataFrames, groupby, rolling, merge
+numpy>=2.0.0                  # Array math (pymc 5.26+ requires numpy >= 2.0)
+
+# ── Visualization ────────────────────────────────────────────
+matplotlib==3.9.4             # plot_pre_innovation.py (pre-innovation fit plots)
+
+# ── Doc Generation (convert_md_to_docx_v2.py) ────────────────
+python-docx                   # Word document generation
+markdown                      # Markdown → HTML parsing
+beautifulsoup4                # HTML element traversal
+lxml                          # XSLT transform (MathML → OMML for Word equations)
+latex2mathml                  # LaTeX math → MathML conversion
